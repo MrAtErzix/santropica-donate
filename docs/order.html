@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказ — SANTROPICA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="order.css">
+</head>
+<body class="order-body">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand__mark">S</span>
+    <span class="brand__text">SANTROPICA<small>СЕРВЕР ВЫЖИВАНИЯ</small></span>
+  </a>
+  <nav class="topnav" aria-label="Разделы">
+    <a href="index.html#store">Магазин</a>
+    <a href="index.html#crown">Корона</a>
+    <a href="index.html#how">Как это работает</a>
+  </nav>
+  <a class="btn btn--line" href="index.html">На главную</a>
+</header>
+
+<main class="order-wrap">
+
+  <section class="order-search" id="searchBlock" hidden>
+    <p class="eyebrow">Поиск заказа</p>
+    <h1>Введите номер</h1>
+    <form id="searchForm" class="search-form">
+      <input name="id" placeholder="SAN-ABC123" maxlength="10" autocomplete="off" required>
+      <button class="btn btn--solid" type="submit">Открыть</button>
+    </form>
+  </section>
+
+  <article class="ticket" id="ticket" hidden>
+    <div class="ticket__head">
+      <div>
+        <p class="ticket__kicker">Заказ</p>
+        <p class="ticket__id" id="orderId">SAN-000000</p>
+      </div>
+      <span class="stamp" id="statusStamp">Ожидает оплаты</span>
+    </div>
+
+    <div class="ticket__body">
+      <div class="ticket__main">
+        <h1 id="orderProduct">Жизнь</h1>
+        <p class="ticket__nick">Ник: <strong id="orderNick">—</strong></p>
+
+        <dl class="ticket__rows">
+          <div><dt>Сумма</dt><dd id="orderAmount">—</dd></div>
+          <div><dt>Скидка</dt><dd id="orderDiscount">—</dd></div>
+          <div><dt>Создан</dt><dd id="orderCreated">—</dd></div>
+          <div><dt>Оплачен</dt><dd id="orderPaid">—</dd></div>
+        </dl>
+      </div>
+
+      <aside class="ticket__aside">
+        <p class="ticket__kicker">Что дальше</p>
+        <p class="ticket__hint" id="orderHint"></p>
+        <div class="ticket__actions">
+          <button class="btn btn--solid btn--wide" id="claimBtn" type="button" hidden>Я оплатил</button>
+          <button class="btn btn--line btn--wide" id="refreshBtn" type="button">Обновить статус</button>
+        </div>
+        <p class="ticket__fine">Сохрани номер заказа. По нему создатель находит оплату.</p>
+      </aside>
+    </div>
+
+    <p class="ticket__pay" id="payDetails"></p>
+  </article>
+
+  <p class="order-error" id="orderError" hidden></p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__left">
+    <p class="footer__brand">SANTROPICA</p>
+    <p class="footer__small">Донат — добровольная поддержка сервера.</p>
+  </div>
+  <div class="footer__right">
+    <p class="footer__ip">IP: <span id="footerIp">185.9.145.109:30117</span></p>
+    <p><a href="mailto:santropicasmp@gmail.com">santropicasmp@gmail.com</a></p>
+    <p class="footer__small">© 2026 · SANTROPICA</p>
+  </div>
+  <div class="footer__bottom">
+    <span>IP: <span class="footer__ip" id="footerIpBottom">185.9.145.109:30117</span></span>
+    <span class="footer__dot">·</span>
+    <span>Владельцы: Алексеев Артем Вечаславович, Крылов Денис Игоревич</span>
+    <span class="footer__dot">·</span>
+    <a href="mailto:santropicasmp@gmail.com">santropicasmp@gmail.com</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="static.js"></script>
+<script src="order.js"></script>
+</body>
+</html>

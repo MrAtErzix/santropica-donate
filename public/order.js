@@ -20,6 +20,7 @@ const STATUS = {
 const params = new URLSearchParams(location.search);
 let orderId = (params.get('id') || '').toUpperCase();
 let timer = null;
+const STATIC = window.STATIC_MODE === true;
 
 function toast(text) {
   const el = $('#toast');
@@ -30,6 +31,14 @@ function toast(text) {
 }
 
 async function loadConfig() {
+  if (STATIC && window.STATIC_CONFIG) {
+    $('#payDetails').textContent = window.STATIC_CONFIG.paymentDetails || '';
+    const footerIp = document.getElementById('footerIp');
+    if (footerIp) footerIp.textContent = window.STATIC_CONFIG.serverIp;
+    const footerIpBottom = document.getElementById('footerIpBottom');
+    if (footerIpBottom) footerIpBottom.textContent = window.STATIC_CONFIG.serverIp;
+    return;
+  }
   try {
     const r = await fetch('/api/config');
     const c = await r.json();
@@ -53,6 +62,16 @@ async function loadOrder() {
   if (!orderId) {
     $('#searchBlock').hidden = false;
     $('#ticket').hidden = true;
+    return;
+  }
+  if (STATIC) {
+    try {
+      const raw = localStorage.getItem('santropica:order:' + orderId);
+      if (!raw) return showError('В демо-версии заказ хранится только в том браузере, где его создали. Создай новый заказ на главной.');
+      render(JSON.parse(raw));
+    } catch {
+      showError('Не удалось прочитать демо-заказ.');
+    }
     return;
   }
   try {
@@ -96,6 +115,19 @@ $('#claimBtn').addEventListener('click', async () => {
   btn.disabled = true;
   btn.textContent = 'Отмечаем…';
   try {
+    if (STATIC) {
+      const raw = localStorage.getItem('santropica:order:' + orderId);
+      if (!raw) { toast('Демо-заказ не найден'); return; }
+      const order = JSON.parse(raw);
+      if (order.status === 'new') {
+        order.status = 'claimed';
+        order.paidAt = new Date().toISOString();
+        localStorage.setItem('santropica:order:' + orderId, JSON.stringify(order));
+      }
+      render(order);
+      toast('Демо: отмечено. На реальном сервере заявка уйдёт создателю.');
+      return;
+    }
     const r = await fetch('/api/orders/' + encodeURIComponent(orderId) + '/claim', { method: 'POST' });
     const data = await r.json();
     if (!r.ok) { toast(data.error || 'Не получилось'); return; }

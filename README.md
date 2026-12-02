@@ -18,6 +18,21 @@ node server.js
 Сайт: http://localhost:8080  
 Админка: http://localhost:8080/admin.html
 
+## Демо на GitHub Pages
+
+Публичная демо-версия собирается в `docs/`:
+
+```
+node build-pages.js
+```
+
+GitHub Pages отдаёт только статику, поэтому в демо нет сервера, SQLite и админки:
+заказы создаются и хранятся в `localStorage` браузера, промокод — только `SANTROPICA` (−10%).
+Рабочая версия с базой — это локальный `node server.js`.
+
+Pages настраивается в репозитории: Settings → Pages → Source: `Deploy from a branch`,
+ветка `main`, папка `/docs`.
+
 При первом запуске создаётся база `data/santropica.db` и админ:
 
 - логин: `admin`

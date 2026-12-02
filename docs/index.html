@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANTROPICA — донат</title>
+<meta name="description" content="Поддержка сервера SANTROPICA: жизни, разбан, размут, донат-территория на спавне и золотая корона.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand__mark">S</span>
+    <span class="brand__text">SANTROPICA<small>СЕРВЕР ВЫЖИВАНИЯ</small></span>
+  </a>
+  <nav class="topnav" aria-label="Разделы">
+    <a href="#store">Магазин</a>
+    <a href="#crown">Корона</a>
+    <a href="#how">Как это работает</a>
+    <a href="order.html">Проверить заказ</a>
+  </nav>
+  <button class="ipchip" id="ipChip" type="button" title="Скопировать IP">
+    <span class="ipchip__label">IP</span>
+    <span class="ipchip__value" id="ipValue">185.9.145.109:30117</span>
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5V2h9v9h-3M2 5h9v9H2z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Сервер выживания · SANTROPICA</p>
+      <h1>Сервер держится<br>на тех, кто <em>играет</em>.</h1>
+      <p class="lead">Жизни, снятие наказаний и место на спавне. Без подписок и автосписаний:
+         один заказ — одна выдача. Деньги идут на хостинг, обновления и ночные ивенты.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#store">Выбрать</a>
+        <a class="btn btn--line" href="#how">Как получить</a>
+      </div>
+      <p class="hero__fine">Оплата — после оформления заказа. Реквизиты присылает создатель.</p>
+    </div>
+
+    <aside class="ledger" aria-label="Сводка сервера">
+      <span class="ledger__stamp">живём с 2023</span>
+      <p class="ledger__kicker">Сейчас на сервере</p>
+      <p class="ledger__big"><span id="statRevenue">—</span><small>₽ поддержки</small></p>
+      <dl class="ledger__rows">
+        <div><dt>Заказов</dt><dd id="statOrders">—</dd></div>
+        <div><dt>Выдано</dt><dd id="statDelivered">—</dd></div>
+        <div><dt>Жизнь</dt><dd>50 ₽</dd></div>
+      </dl>
+      <p class="ledger__note">Сумма считается по подтверждённым заказам. Не отчёт, а память.</p>
+    </aside>
+
+    <span class="hero__side">ДОНАТ · SANTROPICA</span>
+  </section>
+
+  <section class="store" id="store">
+    <div class="section-head">
+      <span class="section-head__num">01</span>
+      <div>
+        <h2>Что можно взять</h2>
+        <p>Цены фиксированные. После оплаты создатель подтверждает заказ и выдаёт предмет
+           в игре или вручную — в течение дня.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="product product--life" data-product="life">
+        <div class="product__top">
+          <span class="product__cat">Жизни</span>
+          <span class="product__code">01 / LIFE</span>
+        </div>
+        <div class="product__body">
+          <h3>Жизнь</h3>
+          <p>Одна дополнительная жизнь. Если ты стал призраком — вернёт в игру сразу после выдачи.
+             Максимум на аккаунте — три.</p>
+        </div>
+        <div class="product__bottom">
+          <p class="price"><span class="price__num">50</span><span class="price__cur">₽</span></p>
+          <button class="buy" type="button" data-buy="life">Взять</button>
+        </div>
+        <span class="product__mark">выдача сразу</span>
+      </article>
+
+      <article class="product product--territory" data-product="territory">
+        <div class="product__top">
+          <span class="product__cat">Спавн</span>
+          <span class="product__code">02 / PLOT</span>
+        </div>
+        <div class="product__body">
+          <h3>Донат-территория на спавне</h3>
+          <p>Участок у спавна: табличка с твоим ником, защита границ, место под сундуки и
+             небольшую постройку.</p>
+        </div>
+        <div class="product__bottom">
+          <p class="price"><span class="price__num">75</span><span class="price__cur">₽</span></p>
+          <button class="buy" type="button" data-buy="territory">Взять</button>
+        </div>
+        <span class="product__mark product__mark--dark">место ограничено</span>
+      </article>
+
+      <article class="product product--crown" data-product="crown" id="crown">
+        <div class="product__top">
+          <span class="product__cat">Статус</span>
+          <span class="product__code">03 / CROWN</span>
+        </div>
+        <div class="product__body">
+          <h3>Золотая корона</h3>
+          <p>Значок «Поддержавший проект» рядом с ником — в чате, в TAB и над головой.
+             Отдельно покупать не нужно.</p>
+          <p class="condition">Условие: суммарная поддержка от <strong>350 ₽</strong>.
+             Считается автоматически по всем заказам с этого ника.</p>
+        </div>
+        <div class="product__bottom">
+          <p class="price"><span class="price__num">350</span><span class="price__cur">₽</span><span class="price__hint">порог</span></p>
+          <button class="buy buy--gold" type="button" data-buy="crown">Поддержать</button>
+        </div>
+      </article>
+
+      <article class="product product--unban" data-product="unban">
+        <div class="product__top">
+          <span class="product__cat">Доступ</span>
+          <span class="product__code">04 / UNBAN</span>
+        </div>
+        <div class="product__body">
+          <h3>Разбан</h3>
+          <p>Снятие блокировки аккаунта. Не действует на баны за читы и скам.</p>
+        </div>
+        <div class="product__bottom">
+          <p class="price"><span class="price__num">500</span><span class="price__cur">₽</span></p>
+          <button class="buy" type="button" data-buy="unban">Взять</button>
+        </div>
+      </article>
+
+      <article class="product product--unmute" data-product="unmute">
+        <div class="product__top">
+          <span class="product__cat">Доступ</span>
+          <span class="product__code">05 / UNMUTE</span>
+        </div>
+        <div class="product__body">
+          <h3>Размут</h3>
+          <p>Снятие мута — снова можно писать в локальный и глобальный чат.</p>
+        </div>
+        <div class="product__bottom">
+          <p class="price"><span class="price__num">150</span><span class="price__cur">₽</span></p>
+          <button class="buy" type="button" data-buy="unmute">Взять</button>
+        </div>
+      </article>
+
+      <aside class="note-card">
+        <p class="note-card__kicker">Не за деньги</p>
+        <p>Если ты потерял всё и не можешь купить жизнь — напиши создателю. На сервере
+           есть доктор, который выдаёт жизнь бесплатно раз в пять часов.</p>
+        <a href="#how" class="note-card__link">Как попасть к доктору <span aria-hidden="true">→</span></a>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="section-head section-head--offset">
+      <span class="section-head__num">02</span>
+      <div>
+        <h2>Как это работает</h2>
+        <p>Три шага. Никаких аккаунтов на сайте — только ник и заказ.</p>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <span class="steps__num">1</span>
+        <h3>Оформляешь заказ</h3>
+        <p>Выбираешь предмет, вводишь ник в Minecraft и, если есть, промокод.
+           Сайт создаёт номер заказа вида <code>SAN-XXXXXX</code>.</p>
+      </li>
+      <li>
+        <span class="steps__num">2</span>
+        <h3>Переводишь сумму</h3>
+        <p>Реквизиты присылает создатель после оформления. В заказе нажми
+           «Я оплатил» — заявка попадёт в очередь подтверждения.</p>
+      </li>
+      <li>
+        <span class="steps__num">3</span>
+        <h3>Забираешь в игре</h3>
+        <p>Создатель подтверждает оплату и выдаёт предмет. Статус заказа
+           обновляется на этой же странице.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <div class="section-head">
+      <span class="section-head__num">03</span>
+      <div>
+        <h2>Вопросы</h2>
+      </div>
+    </div>
+    <div class="faq__list">
+      <details>
+        <summary>Что если у меня уже три жизни?</summary>
+        <p>Четвёртую выдать нельзя — на сервере стоит лимит три. Напиши создателю до оплаты:
+           заказ отменят или обменяют на другой предмет.</p>
+      </details>
+      <details>
+        <summary>Корона выдаётся сразу?</summary>
+        <p>Нет. Она появляется, когда суммарная поддержка с твоего ника достигает 350 ₽.
+           Покупка «Золотой короны» — это просто донат на эту сумму; значок включится автоматически.</p>
+      </details>
+      <details>
+        <summary>Где живёт донат-территория?</summary>
+        <p>Рядом со спавном. Конкретное место и размер согласуются с создателем: на спавне
+           ограниченное число участков.</p>
+      </details>
+      <details>
+        <summary>Можно вернуть деньги?</summary>
+        <p>Если предмет не выдан по нашей вине — да, сумма возвращается или зачисляется
+           на другой заказ. После выдачи возврата нет.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__left">
+    <p class="footer__brand">SANTROPICA</p>
+    <p class="footer__small">Донат — добровольная поддержка. Не даёт преимуществ, кроме перечисленного.</p>
+  </div>
+  <div class="footer__right">
+    <p class="footer__ip">IP: <span id="footerIp">185.9.145.109:30117</span></p>
+    <p><a href="mailto:santropicasmp@gmail.com">santropicasmp@gmail.com</a></p>
+    <p class="footer__small">© 2026 · SANTROPICA</p>
+  </div>
+  <div class="footer__bottom">
+    <span>IP: <span class="footer__ip" id="footerIpBottom">185.9.145.109:30117</span></span>
+    <span class="footer__dot">·</span>
+    <span>Владельцы: Алексеев Артем Вечаславович, Крылов Денис Игоревич</span>
+    <span class="footer__dot">·</span>
+    <a href="mailto:santropicasmp@gmail.com">santropicasmp@gmail.com</a>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__backdrop" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <button class="drawer__close" type="button" data-close aria-label="Закрыть">Закрыть</button>
+    <p class="drawer__kicker">Оформление заказа</p>
+    <h2 id="drawerTitle">Жизнь</h2>
+    <p class="drawer__sub" id="drawerSub"></p>
+    <form id="orderForm" novalidate>
+      <label class="field">
+        <span>Ник в Minecraft</span>
+        <input name="nick" autocomplete="off" maxlength="16" placeholder="Steve" required>
+      </label>
+      <label class="field">
+        <span>Telegram или VK для связи <em>необязательно</em></span>
+        <input name="contact" autocomplete="off" maxlength="64" placeholder="@nickname">
+      </label>
+      <label class="field">
+        <span>Промокод <em>необязательно</em></span>
+        <input name="promo" autocomplete="off" maxlength="32" placeholder="SANTROPICA">
+      </label>
+      <div class="drawer__total">
+        <span>К оплате</span>
+        <strong id="drawerTotal">50 ₽</strong>
+      </div>
+      <button class="btn btn--solid btn--wide" type="submit" id="drawerSubmit">Создать заказ</button>
+      <p class="drawer__fine">Сайт не принимает карту. После создания заказа появится номер
+        и инструкция — оплата проходит через создателя.</p>
+      <p class="form-error" id="formError" role="alert"></p>
+    </form>
+  </div>
+</div>
+
+<script src="static.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

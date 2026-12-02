@@ -4,7 +4,8 @@
   "private": true,
   "description": "Сайт доната SANTROPICA + SQLite",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:pages": "node build-pages.js"
   },
   "engines": {
     "node": ">=22.5"
