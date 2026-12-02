@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка — SANTROPICA</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<!-- вход -->
+<section class="login" id="loginScreen">
+  <div class="login__mark">
+    <span class="brand__mark">S</span>
+  </div>
+  <div class="login__card">
+    <p class="eyebrow">SANTROPICA · донат</p>
+    <h1>Вход в админку</h1>
+    <form id="loginForm">
+      <label class="field field--dark">
+        <span>Логин</span>
+        <input name="login" autocomplete="username" required>
+      </label>
+      <label class="field field--dark">
+        <span>Пароль</span>
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn--solid btn--wide" type="submit">Войти</button>
+      <p class="form-error" id="loginError" role="alert"></p>
+    </form>
+    <p class="login__fine">Пароль выдан при первом запуске — файл <code>data/admin-password.txt</code>.</p>
+  </div>
+</section>
+
+<!-- панель -->
+<div class="admin" id="adminScreen" hidden>
+  <aside class="rail">
+    <a class="brand" href="/">
+      <span class="brand__mark">S</span>
+      <span class="brand__text">SANTROPICA<small>ДОНАТ</small></span>
+    </a>
+    <nav class="rail__nav" id="railNav">
+      <button type="button" data-tab="orders" class="is-active">Заказы <span id="badgeNew" class="badge">0</span></button>
+      <button type="button" data-tab="products">Товары</button>
+      <button type="button" data-tab="promo">Промокоды</button>
+      <button type="button" data-tab="settings">Настройки</button>
+      <button type="button" data-tab="audit">Журнал</button>
+    </nav>
+    <div class="rail__foot">
+      <p id="adminName">admin</p>
+      <button type="button" id="logoutBtn">Выйти</button>
+    </div>
+  </aside>
+
+  <main class="panel">
+
+    <section class="tab" data-tab="orders">
+      <header class="panel__head">
+        <div>
+          <p class="panel__kicker">Сводка</p>
+          <h1>Заказы</h1>
+        </div>
+        <button class="btn btn--line" type="button" id="reloadOrders">Обновить</button>
+      </header>
+
+      <div class="stats" id="stats">
+        <div class="stats__cell stats__cell--wide">
+          <span>Подтверждено</span>
+          <strong id="stRevenue">— ₽</strong>
+          <small id="stWeek">за неделю — ₽</small>
+        </div>
+        <div class="stats__cell"><span>Новые</span><strong id="stFresh">—</strong></div>
+        <div class="stats__cell"><span>Ждут</span><strong id="stClaimed">—</strong></div>
+        <div class="stats__cell"><span>Выдано</span><strong id="stDelivered">—</strong></div>
+        <div class="stats__cell"><span>Сегодня</span><strong id="stToday">— ₽</strong></div>
+      </div>
+
+      <div class="filters">
+        <div class="filters__status" id="statusFilter">
+          <button class="is-active" data-status="">Все</button>
+          <button data-status="new">Новые</button>
+          <button data-status="claimed">Ждут</button>
+          <button data-status="delivered">Выданы</button>
+          <button data-status="cancelled">Отменены</button>
+        </div>
+        <input id="orderSearch" type="search" placeholder="Ник или номер заказа">
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>Номер</th><th>Дата</th><th>Ник</th><th>Товар</th><th>Сумма</th><th>Статус</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="ordersEmpty" hidden>Заказов нет.</p>
+      </div>
+    </section>
+
+    <section class="tab" data-tab="products" hidden>
+      <header class="panel__head">
+        <div>
+          <p class="panel__kicker">Витрина</p>
+          <h1>Товары</h1>
+        </div>
+        <button class="btn btn--solid" type="button" id="addProduct">Новый товар</button>
+      </header>
+      <div class="product-list" id="productList"></div>
+    </section>
+
+    <section class="tab" data-tab="promo" hidden>
+      <header class="panel__head">
+        <div>
+          <p class="panel__kicker">Скидки</p>
+          <h1>Промокоды</h1>
+        </div>
+      </header>
+      <form class="promo-form" id="promoForm">
+        <input name="code" placeholder="КОД" maxlength="32" required>
+        <input name="discount" type="number" min="1" max="90" placeholder="Скидка, %" required>
+        <input name="uses_left" type="number" min="-1" placeholder="Использований (−1 — без лимита)">
+        <button class="btn btn--solid" type="submit">Добавить</button>
+      </form>
+      <div class="table-wrap">
+        <table class="table" id="promoTable">
+          <thead><tr><th>Код</th><th>Скидка</th><th>Осталось</th><th>Статус</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tab" data-tab="settings" hidden>
+      <header class="panel__head">
+        <div>
+          <p class="panel__kicker">Сайт</p>
+          <h1>Настройки</h1>
+        </div>
+      </header>
+      <form class="settings-form" id="settingsForm">
+        <label class="field field--dark">
+          <span>IP сервера</span>
+          <input name="server_ip" maxlength="120">
+        </label>
+        <label class="field field--dark">
+          <span>Инструкция по оплате (видна в заказе)</span>
+          <textarea name="payment_details" rows="4" maxlength="1000"></textarea>
+        </label>
+        <label class="field field--dark">
+          <span>Ссылка для связи (Telegram / VK), необязательно</span>
+          <input name="contact_url" maxlength="300" placeholder="https://t.me/...">
+        </label>
+        <button class="btn btn--solid" type="submit">Сохранить</button>
+      </form>
+      <div class="export-box">
+        <p class="panel__kicker">Интеграция с сервером</p>
+        <p>Ключ для выгрузки оплаченных заказов (плагин/скрипт забирает их и подтверждает выдачу):</p>
+        <code id="exportKey">—</code>
+        <button class="btn btn--line" type="button" id="copyExport">Скопировать ключ</button>
+        <p class="export-box__hint">GET <code>/api/export/claimed?key=КЛЮЧ</code> · POST <code>/api/export/ack?key=КЛЮЧ</code> с <code>{"publicIds":["SAN-..."]}</code></p>
+      </div>
+    </section>
+
+    <section class="tab" data-tab="audit" hidden>
+      <header class="panel__head">
+        <div>
+          <p class="panel__kicker">Действия</p>
+          <h1>Журнал</h1>
+        </div>
+      </header>
+      <div class="table-wrap">
+        <table class="table" id="auditTable">
+          <thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Детали</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- модалка товара -->
+<div class="modal" id="productModal" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <form class="modal__card" id="productForm">
+    <button class="modal__close" type="button" data-modal-close>Закрыть</button>
+    <h2>Товар</h2>
+    <div class="modal__grid">
+      <label class="field field--dark"><span>Slug (латиница)</span><input name="slug" maxlength="32" required></label>
+      <label class="field field--dark"><span>Название</span><input name="title" maxlength="80" required></label>
+      <label class="field field--dark"><span>Категория</span><input name="category" maxlength="24" placeholder="lives / access / spawn / crown"></label>
+      <label class="field field--dark"><span>Цена, ₽</span><input name="price" type="number" min="1" required></label>
+      <label class="field field--dark"><span>Старая цена (необязательно)</span><input name="old_price" type="number" min="1"></label>
+      <label class="field field--dark"><span>Плашка (необязательно)</span><input name="badge" maxlength="24" placeholder="выгодно"></label>
+      <label class="field field--dark"><span>Порядок</span><input name="sort" type="number" value="100"></label>
+      <label class="field field--dark field--full"><span>Подзаголовок</span><input name="subtitle" maxlength="200"></label>
+      <label class="field field--dark field--full"><span>Примечание</span><textarea name="note" rows="3" maxlength="300"></textarea></label>
+    </div>
+    <input type="hidden" name="original_slug">
+    <div class="modal__actions">
+      <button class="btn btn--solid" type="submit">Сохранить</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+data/
+node_modules/
+*.log
+cookies.txt
+tmp-*.json
+.env
